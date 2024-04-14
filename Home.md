@@ -7,7 +7,7 @@ This repository has a solution for interfacing with my sensor discussed above on
 ## Basic Circuit Setup: 
 Basic setup of the circuit is shown below. For external power source (9V), connect the positive voltage signal to the positive terminal of the battery, connect the negative voltage signal to the negative terminal of the battery, then connect ground to both positive and negative terminals of the battery. For the actual connections to the Arduino, you must connect the ground signal to the ground pin on the Arduino, then connect the signal pin to an analog pin on the Arduino.
 ![](https://robu.in/wp-content/uploads/2019/02/Advancer-Technologies-EMG-Muscle-Sensor-V3.0-With-Cable-And-Electrodes-1-1.jpg)
-[](https://drive.google.com/file/d/1-LoGR3UEZYB2Vypa4RxF8v_NOStSqrj4/view)
+<br> For the LED portion of the schematic, you will need a 100 ohm resistor, 2 wires, and a LED. Here is a picture! ![below](https://github.com/apathybc/ECE484-EMG-Detector/blob/main/media/0D3330DA-E79F-46ED-901C-DD9AFA4AE552.jpeg?raw=true)
 ## Embedded Analysis:
 Below is the basic function of how the LED is powered on, when the value reading from the sensor is greater than the trigger point (which I set at 20), using Arduino Pin 2, the LED powers on. I have struggled to get it to truly work properly, but it can be easily done in the normal Arduino language.
 	
