@@ -7,3 +7,17 @@ This repository has a solution for interfacing with my sensor discussed above on
 ## Basic Circuit Setup: 
 Basic setup of the circuit is shown below. For external power source (9V), connect the positive voltage signal to the positive terminal of the battery, connect the negative voltage signal to the negative terminal of the battery, then connect ground to both positive and negative terminals of the battery. For the actual connections to the Arduino, you must connect the ground signal to the ground pin on the Arduino, then connect the signal pin to an analog pin on the Arduino.
 ![](https://robu.in/wp-content/uploads/2019/02/Advancer-Technologies-EMG-Muscle-Sensor-V3.0-With-Cable-And-Electrodes-1-1.jpg)
+## Embedded Analysis
+Below is the basic function of how the LED is powered on, when the value reading from the sensor is greater than the trigger point (which I set at 20), using Arduino Pin 2, the LED powers on. I have struggled to get it to truly work properly, but it can be easily done in the normal Arduino language.
+	
+		if(ADCH > TRIGPOINT)
+			PORTD = PORTD | (1 << PD2); // Turn LED on
+		else
+			PORTD = PORTD & ~(1 << PD2); // Turn LED off
+	}
+The usart0_str pointer sets up a custom output stream for USART communication, which allows for the output operations to be redirected to the USART interface. You can read more about how the USART communication works by reading through my code that I used.
+
+			FILE usart0_str = FDEV_SETUP_STREAM(USART0SendByte, NULL, _FDEV_SETUP_WRITE);
+
+## Video Demonstration
+Watch live demo [here](https://www.youtube.com/shorts/zHLG2VHqcgk)
